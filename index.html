@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MovieHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#334155 0%,#0f172a 45%,#020617 100%);
+
+color:white;
+
+min-height:100vh;
+
+}
+
+header{
+
+position:sticky;
+
+top:0;
+
+z-index:1000;
+
+padding:30px;
+
+text-align:center;
+
+background:rgba(15,23,42,.7);
+
+backdrop-filter:blur(16px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+header h1{
+
+font-size:42px;
+
+font-weight:700;
+
+background:linear-gradient(90deg,#38bdf8,#818cf8,#ec4899);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+header p{
+
+margin-top:10px;
+
+color:#cbd5e1;
+
+font-size:15px;
+
+}
+
+.container{
+
+width:min(1100px,92%);
+
+margin:auto;
+
+padding:40px 0;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:22px;
+
+padding:30px;
+
+margin-bottom:35px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+}
+
+.card h2{
+
+margin-bottom:20px;
+
+font-size:24px;
+
+}
+
+input,
+textarea{
+
+width:100%;
+
+padding:15px;
+
+border-radius:12px;
+
+border:1px solid rgba(255,255,255,.08);
+
+background:#1e293b;
+
+color:white;
+
+font-size:15px;
+
+margin-bottom:18px;
+
+transition:.3s;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+color:#94a3b8;
+
+}
+
+input:focus,
+textarea:focus{
+
+outline:none;
+
+border-color:#38bdf8;
+
+box-shadow:0 0 0 4px rgba(56,189,248,.18);
+
+}
+
+textarea{
+
+height:130px;
+
+resize:vertical;
+
+}
+
+button{
+
+background:linear-gradient(135deg,#38bdf8,#3b82f6);
+
+padding:14px 25px;
+
+border:none;
+
+border-radius:12px;
+
+color:white;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 12px 25px rgba(59,130,246,.35);
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 18px 35px rgba(59,130,246,.45);
+
+}
+
+#movies{
+
+display:grid;
+
+gap:25px;
+
+}
+
+.movie{
+
+background:linear-gradient(180deg,#1e293b,#111827);
+
+border-radius:20px;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.06);
+
+box-shadow:0 15px 35px rgba(0,0,0,.3);
+
+transition:.35s;
+
+animation:fadeUp .45s ease;
+
+}
+
+.movie:hover{
+
+transform:translateY(-6px);
+
+}
+
+.movie img{
+
+width:100%;
+
+height:420px;
+
+object-fit:cover;
+
+transition:.5s;
+
+display:block;
+
+}
+
+.movie:hover img{
+
+transform:scale(1.04);
+
+}
+
+.movie-content{
+
+padding:25px;
+
+}
+
+.movie h3{
+
+font-size:28px;
+
+margin-bottom:10px;
+
+}
+
+.movie p{
+
+line-height:1.8;
+
+color:#d1d5db;
+
+margin-bottom:20px;
+
+}
+
+.movie h4{
+
+margin-bottom:12px;
+
+font-size:18px;
+
+color:#7dd3fc;
+
+}
+
+.comment{
+
+background:rgba(255,255,255,.06);
+
+padding:12px;
+
+border-left:4px solid #38bdf8;
+
+border-radius:10px;
+
+margin-bottom:10px;
+
+}
+
+.comment-input{
+
+display:flex;
+
+gap:10px;
+
+margin-top:18px;
+
+}
+
+.comment-input input{
+
+margin:0;
+
+flex:1;
+
+}
+
+footer{
+
+padding:35px;
+
+text-align:center;
+
+color:#94a3b8;
+
+font-size:14px;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:700px){
+
+header h1{
+
+font-size:34px;
+
+}
+
+.comment-input{
+
+flex-direction:column;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+.movie img{
+
+height:260px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🎬 MovieHub</h1>
+
+<p>Share and discuss your favourite movies with the community.</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Upload a Movie</h2>
+
+<input
+type="text"
+id="title"
+placeholder="Movie title">
+
+<input
+type="text"
+id="image"
+placeholder="Poster image URL">
+
+<textarea
+id="description"
+placeholder="Write something about this movie..."></textarea>
+
+<button onclick="addMovie()">
+Upload Movie
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Community Movies</h2>
+
+<div id="movies"></div>
+
+</div>
+
+</div>
+
+<footer>
+
+MovieHub • HTML • CSS • JavaScript
+
+</footer>
+
+<script>
